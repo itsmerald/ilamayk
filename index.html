@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff payroll</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Staff payroll</h1>
+      <div class="total"><small>Total monthly payroll</small><strong id="total">0.00</strong></div>
+    </header>
+
+    <div class="layout">
+      <section>
+        <h2>Add employee</h2>
+        <label for="name">Name</label>
+        <input id="name" maxlength="60" autocomplete="off">
+
+        <label for="type">Type</label>
+        <select id="type"></select>
+
+        <label for="rate" id="rateLabel">Rate</label>
+        <input id="rate" type="number" min="0" step="any">
+
+        <div id="extraWrap">
+          <label for="extra" id="extraLabel">Extra</label>
+          <input id="extra" type="number" min="0" step="any">
+        </div>
+
+        <button class="primary" id="add">Add employee</button>
+        <p class="error" id="error" role="alert"></p>
+      </section>
+
+      <section>
+        <h2>Employees</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Type</th><th class="num">Rate</th><th class="num">Extra</th><th class="num">Monthly pay</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty" hidden>No employees yet. Add the first one on the left.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Order matters: classes first, then database, then the page logic -->
+  <script src="js/employees.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
